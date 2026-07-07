@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Bell, Search, LogOut, User as UserIcon } from 'lucide-react';
+import { Bell, Search, LogOut, Trash2, User as UserIcon } from 'lucide-react';
 import { clearLocalUser } from '../lib/localStore.ts';
+import { clearAllTransactions } from '../lib/supabase.ts';
 
 interface HeaderProps {
   user: any;
@@ -14,6 +15,13 @@ export function Header({ user, onLogout }: HeaderProps) {
   const handleLogout = () => {
     clearLocalUser();
     onLogout();
+  };
+
+  const handleClearData = async () => {
+    if (confirm("Are you sure you want to clear all transaction records? This cannot be undone.")) {
+      await clearAllTransactions();
+      window.location.reload();
+    }
   };
 
   const getInitials = (name?: string) => {
@@ -97,6 +105,14 @@ export function Header({ user, onLogout }: HeaderProps) {
                 <button className="w-full flex items-center gap-2 px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
                   <UserIcon className="w-4 h-4" />
                   My Profile
+                </button>
+                <div className="h-px bg-white/10 my-1"></div>
+                <button 
+                  onClick={handleClearData}
+                  className="w-full flex items-center gap-2 px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+                >
+                  <Trash2 className="w-4 h-4 text-red-400" />
+                  Clear Data
                 </button>
                 <div className="h-px bg-white/10 my-1"></div>
                 <button 

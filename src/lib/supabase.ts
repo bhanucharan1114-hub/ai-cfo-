@@ -42,6 +42,14 @@ export async function getAllTransactions(): Promise<Transaction[]> {
   return alasql("SELECT * FROM transactions");
 }
 
+export async function clearAllTransactions() {
+  try {
+    alasql("DELETE FROM transactions");
+  } catch (error) {
+    console.error("CLEAR_DB_ERROR:", error);
+  }
+}
+
 // Wrapper for SQL execution with error logging
 export async function executeReadOnlySQL(query: string) {
   try {
